@@ -1,0 +1,310 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日光尺度｜台灣與世界的太陽光電</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f3;color:#123e3b;font:16px/1.7 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav,header{width:min(1120px,91%);margin:auto}nav,article,.line,.row{display:flex;align-items:center;gap:18px}nav{height:78px;border-bottom:1px solid #ccd5cc}nav b{margin-right:auto;font-size:21px;letter-spacing:2px}nav i{display:inline-block;background:#ffb326;width:21px;height:21px;border-radius:50%;margin-right:9px;vertical-align:-2px}a{color:#116960;text-underline-offset:4px}nav a{text-decoration:none;font-weight:650;font-size:14px}header{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;padding:46px 0 38px}svg,img{width:100%;display:block}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(35px,4.5vw,62px);line-height:1.23;letter-spacing:-.04em}h2{font-size:clamp(24px,3vw,34px);line-height:1.35}h3{margin-top:24px}header p{max-width:465px;font-size:18px}small,.note,footer{font-size:14px;color:#486460}strong{color:#ac5306}aside{font:bold 12px system-ui;letter-spacing:.15em;color:#10766a;margin-bottom:13px}section,footer{padding:38px 0;border-top:1px solid #ccd5cc}.box{background:#fff;border:1px solid #dce2da;border-radius:20px;padding:clamp(17px,3vw,36px)}.line{justify-content:space-between;flex-wrap:wrap;gap:9px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c3d2ca;border-radius:9px;padding:7px 12px;max-width:100%}button,select{cursor:pointer}button.on,button:hover{background:#104c45;color:white}button{font-size:14px;margin:3px 2px}.row{margin:14px 0;gap:12px}.row span{width:75px;font-weight:650}.row div{flex:1;background:#f0f3ef;border-radius:4px}.row i{display:block;height:24px;background:#24776c;border-radius:4px}.row b{text-align:right;min-width:80px}.tw i{background:#ffb124}.tw{color:#9d4f00}.scroll{overflow:auto;max-height:475px;margin:15px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:15px}td,th{padding:10px 14px;border-bottom:1px solid #dce2da}th{position:sticky;top:0;background:#e7eee8}td:first-child,th:first-child{text-align:left}tr.tw{background:#fff1ce}article{align-items:start;gap:32px}article>*{flex:1;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=number]{width:100%;display:block}label{font-size:14px}.dark{background:#103f3b;color:white;border-radius:14px;padding:22px;margin-top:18px}.dark b{color:#ffca59;font-size:25px;display:block}footer a{display:inline-block;margin-right:12px}summary{cursor:pointer}#chart{margin:24px 0}#answer{font-size:18px}img{border-radius:10px} @media(max-width:760px){header,article{display:block}header{padding:28px 0}svg{margin:20px auto 0;max-width:430px}nav{gap:11px;height:60px}nav b{font-size:16px;letter-spacing:0}nav a{font-size:13px}.row{gap:6px}.row span{width:56px}.row b{min-width:60px}section{padding:26px 0}article>div+div{margin-top:22px}.grid{gap:8px}th,td{padding:9px}header p{font-size:16px}nav a:last-child{display:none}}
+
+#sim .row span{width:6em}#sim .row b{min-width:5em}#sim .row{font-size:15px}
+#sim .row i{transition:width .32s}#sim .row div{background:#dfe8e2}
+#sim .line label{font-weight:600}#size{width:100px}
+#fx{background:#e9f1ea;border-radius:12px;padding:16px;margin:18px 0}
+#fx input{width:108px;display:inline-block}#fx summary{font-weight:600}
+#inputs small{display:block;color:#0f6558}#result b{font-size:20px}
+#simtable td:first-child{position:sticky;left:0;background:#faf9f3}
+#sim .dark{margin-bottom:18px}#sim .dark b{font-size:21px}
+@media(max-width:760px){nav a[href="#factory"]{display:none}#sim .row{font-size:14px}#sim .row span{width:5.2em}#sim .row b{min-width:4.8em}#inputs{grid-template-columns:1fr}#fx label{display:block;margin:8px 0}}
+
+#plot{margin-top:14px;min-height:300px}#plot svg{overflow:visible;touch-action:pan-y}
+#plot circle{cursor:pointer}#legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#legend button{padding:5px 10px;margin:0}#legend i{border-radius:100%;display:inline-block;width:11px;height:11px;margin-right:5px}
+#refs li{margin:15px 0;scroll-margin-top:14px}#refs li:target{background:#fff0c2}
+#refs{padding-left:23px}#refs a{text-wrap:pretty}#refs li b{font-size:16px;color:#113e3a}
+#detail{padding:14px;background:#edf2ea;border-radius:10px;margin:12px 0}
+@media(max-width:760px){nav a[href="#world"],nav a[href="#atlas"]{display:none}nav a:last-child{display:block}nav{gap:9px}#legend{gap:5px}#detail{font-size:14px}}
+#threshold select{display:block;width:100%}#threshold .line{margin-top:16px}#benchInfo{margin-top:16px}#threshold .dark b{font-size:21px}@media(max-width:680px){#threshold .grid{grid-template-columns:1fr}}
+</style>
+<nav><b><i></i>日光尺度</b><a href="#scatter">全球圖</a><a href="#sim">模擬</a><a href="#world">各國</a><a href="#atlas">地圖</a><a href="#threshold">成本</a><a href="#factory">製造</a><a href="#source">資料來源</a></nav>
+<header><div><aside>TAIWAN　/　SOLAR DATA</aside><h1>比台灣更北，<br>光電裝得更多嗎？</h1><p id="intro"></p><a href="#compare">換個指標比一比 ↓</a></div>
+<svg viewBox="0 0 540 326" role="img" aria-label="金色太陽照在層疊山丘與屋頂光電板上"><defs>
+<clipPath id="clip"><rect width="540" height="326" rx="26"/></clipPath>
+<pattern id="tiles" width="55" height="42" patternUnits="userSpaceOnUse"><rect width="55" height="42" fill="#103f49" stroke="#dcf3e3" stroke-width="2"/><path d="M14 0v42M28 0v42M42 0v42M0 21h55" stroke="#62939a" fill="none" stroke-width=".8"/></pattern></defs>
+<g clip-path="url(#clip)"><rect width="540" height="326" fill="#e0ede5"/><circle cx="371" cy="130" r="102" fill="#ffbe32"/><path d="M0 139Q106 81 236 152T540 105V330H0" fill="#9dc6b3"/><path d="M0 187Q100 224 255 160T540 184V330H0" fill="#529783"/><path d="M0 228Q160 112 370 198T540 165V330H0" fill="#17675b"/><path d="M0 280L130 178H380L540 280V330H0" fill="#ffd381"/><path d="M130 178H380L540 280V330H285Z" fill="#da773a"/><path d="M-10 291L129 174H390L555 287" stroke="#123e3b" stroke-width="10" fill="none"/>
+<g transform="matrix(1 0 -.52 .8 125 133)"><rect x="-5" y="-5" width="340" height="178" fill="#123e3b"/><rect width="330" height="168" fill="url(#tiles)" stroke="white" stroke-width="4"/></g><path d="M63 75h101m-39-19h91m226 47h81" stroke="white" stroke-width="7" stroke-linecap="round"/><path d="M52 330v-35h169v35" fill="#164945"/></g></svg></header>
+<main>
+<section id="compare" class="box"><div class="line"><h2>台灣與五個國家</h2><label>比較年份　<select id="year"></select></label></div><div id="tabs"></div><div id="chart"></div><p id="answer"></p><small id="explain"></small>　<a href="#refcap">資料來源</a></section>
+<section id="scatter"><aside>GLOBAL SOLAR ATLAS　/　DEPLOYMENT</aside>
+<div class="line"><h2>日照資源好，就一定裝得多嗎？</h2><label>裝機年份　<select id="sy"></select></label></div>
+<p>往右看，每 kWp 預計能發更多電。往上看，每人裝的光電更多。台灣左上方的地區，發電潛力較低，人均裝機卻較高。</p>
+<div class="box"><div id="legend"></div><div class="line"><label>選取地區　<select id="pick"></select></label><button id="backtw">回到台灣</button></div>
+<div id="plot"></div><div id="detail" aria-live="polite"></div><div class="line"><small id="coverage"></small><button id="exportPV">下載散布圖 CSV ↓</button></div></div>
+<h3 id="keypoint"></h3><p id="examples"></p>
+<small>圓面積隨併網容量（GW）增加，小點有最小顯示尺寸。金色虛線標出台灣。點選圓點或用選單查看數值。<a href="#refpv">發電潛力與台灣估算方法</a> · <a href="#refcap">容量與人口來源</a></small></section>
+<section id="sim"><aside>PVGIS　/　FIVE CITIES</aside>
+<h2>同一套光電設備，搬到哪裡發電最多？</h2>
+<p>先看全年，再選 6 月和 12 月。北歐夏天日照時間長，冬天卻短得多。黃條是台灣兩地，綠條是歐洲三地。</p>
+<div class="line"><label>裝置容量 <input id="size" type="number" style="display:inline-block" value="10" min="0.1" max="100000" step="any"> kWp</label><label>發電期間 <select id="month"><option value="0">全年</option></select></label><button id="resetSim">重設為 10 kWp 全年</button></div>
+<div id="profile"></div><div class="dark" id="insight" aria-live="polite"></div>
+<details><summary>模擬設定與資料限制</summary>
+<p>以歐盟執委會聯合研究中心 <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/">PVGIS 5.3</a> 的 ERA5 資料模擬，涵蓋 2005–2023 年。各城市各取一個座標，非全市平均。點下表城市名可查原始輸出。</p>
+<p>採 10 kWp 晶矽模組，正南、固定傾角 25°、背面通風支架、系統損失參數 14%，計入地形地平線及模型溫度等影響。其他容量按比例換算。未另計周遭建物遮蔭、特定逆變器削峰、限電及個別場址停機。各地的光譜修正可用性不同。未逐地最佳化傾角。</p>
+<p>全年與各月為多年平均，與上方各國統計年份無關。年際標準差描述歷年波動，不含全部模型不確定性。容量因數以年發電量 ÷（額定直流容量 × 8,760 小時）估算。</p></details>
+<h3>如果每度電的價值相同</h3><p id="scenario"></p>
+<div class="scroll"><table id="simtable"><thead><tr><th>城市 ↗</th><th>年發電量<br>度</th><th>每 kWp 年發電<br>度</th><th>容量因數</th><th>年際標準差<br>度</th><th>年淨現金流<br>NT$ / US$</th><th>簡單回收期</th></tr></thead><tbody id="estimates"></tbody></table></div>
+<small>經濟比較一律用全年發電量。所有城市套用同一組成本與電價，僅比較發電條件，未採用當地實際費率。<a href="#cost">調整成本與電價 ↓</a> · <a href="#refcity">模擬資料</a></small></section>
+<details id="fx"><summary id="rateTitle"></summary>
+<p>依 <a href="https://www.federalreserve.gov/releases/g5a/20260105/default.htm">美國聯準會 G.5A 2025 年平均匯率</a> 估算。NT$ 為新台幣，US$ 為美元。全站統一使用這組匯率，歷史值不套用各年匯率。固定幣值的成本資料保留原基準年，換算未調整購買力。</p>
+<div class="line"><label>1 USD 兌 TWD <input type="number" step="any" min="0.0001" id="twd"></label><label>1 USD 兌 CNY <input type="number" step="any" min="0.0001" id="cny"></label><label>1 EUR 兌 USD <input type="number" step="any" min="0.0001" id="eur"></label><button id="restore">還原年均匯率</button></div><small id="fxnote"></small></details>
+<section id="world"><aside>01　/　GLOBAL DATA</aside><h2>查一查各地裝了多少、發了多少電</h2>
+<p>容量是設備的額定功率，發電量才是整年發出的電。1 GW 等於 100 萬 kW，1 TWh 等於 10 億度。</p>
+<div class="line"><input id="query" type="search" placeholder="搜尋地名或代碼，如 TWN" aria-label="搜尋地區"><select id="sort" aria-label="排序"></select><button id="save">下載當年 CSV ↓</button></div><div class="scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><p class="note" id="count"></p><small>淨增量為相鄰兩年容量之差，含除役與統計修訂。發電量與占比採太陽能全類別，部分國家含聚光式太陽能。<a href="#threshold">台灣成本與跨國反推試算 ↓</a>　LCOE 是電廠全生命週期折現成本除以折現發電量。缺值以 — 顯示。</small></section>
+<section id="atlas"><aside>02　/　SOLAR ATLAS</aside><h2>同樣裝 1 kWp，哪裡能發更多電？</h2><p>看圖例的年發電潛力 PVOUT。假設某地每 kWp 每年可發 1,300 度，5 kWp 屋頂一年約發 6,500 度。實際值會受遮蔭、方位、溫度與限電影響。</p>
+<a id="zoom" download="PVOUT.png"><img loading="lazy" id="map" alt="全球太陽光電單位容量發電潛力圖，含年度與每日色階圖例" src="data:image/png;base64,__MAP__"></a>
+<p><a href="https://globalsolaratlas.info/map" target="_blank" rel="noopener">開啟 Global Solar Atlas 互動地圖 ↗</a>　點上圖下載原圖</p><small>© The World Bank / ESMAP / Solargis · Global Solar Atlas 2.2，歷史資源圖，未修改。<a href="https://commons.wikimedia.org/wiki/File:Global-Solar-Atlas_World_PVOUT_Solargis.png">圖源</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></section>
+<section id="threshold"><aside>TAIWAN　/　COST BENCHMARK</aside>
+<h2>台灣光電蓋到多少錢，發電成本能低於其他國家？</h2>
+<p>先選台灣案場，再選境外比較對象。試算會反推出每 kWp 和整座案場的建置費上限。達到上限時，兩者每度發電成本相同。</p>
+<div class="box">
+<div class="grid">
+<label>台灣案場情境<select id="kind"></select></label>
+<label>套用 2026 年參數<select id="half"><option value="0">第一期</option><option value="1" selected>第二期</option></select></label>
+<label>比較地區<select id="target"></select></label>
+<label>比較年度<select id="benchYear"></select></label>
+<label>案場容量（kWp）<input id="kw" type="number" min="1" step="any"></label>
+<label>建置費（NT$/kWp）<input id="capex" type="number" min="1" step="any"><small id="usdCap"></small></label>
+<label>首年可售電量（度/kWp）<input id="yield1" type="number" value="1250" min="1" step="any"></label>
+<label>年運維費占建置費（%）<input id="omrate" type="number" min="0" step="any"></label>
+<label>折現率（%）<input id="discount" type="number" value="5.25" min="0" step="any"></label>
+<label>計算年限（年）<input id="life" type="number" value="20" min="1" max="100"></label>
+<label>發電量年衰減（%）<input id="degrade" type="number" value="0" min="0" max="99" step="any"></label>
+<label>反推時的年運維費<select id="omMode"><option value="ratio">隨建置費等比例調整</option><option value="fixed">固定在目前試算金額</option></select></label>
+</div>
+<div class="line"><button id="resetBench">還原地面型 1 MWp</button><button id="useSouth">帶入台南模擬發電量</button><button id="useNorth">帶入台北模擬發電量</button></div>
+<div class="dark" id="bound" aria-live="polite"></div><p id="benchInfo"></p>
+<div class="scroll"><table><thead><tr><th>比較地區</th><th>境外 LCOE／度</th><th>台灣建置費上限／kWp</th><th>需降幅</th></tr></thead><tbody id="compareCosts"></tbody></table></div></div>
+<h3>台灣案場通常多大？</h3>
+<p>平屋頂每裝 1 kWp 約需 10 平方公尺，斜屋頂約 7–8 平方公尺。下表列出能源署的容量級距與示例，無法據此判斷哪種容量件數最多。大型實例有台電台南鹽田光電場，裝置容量 150 MW。</p>
+<div class="scroll"><table><thead><tr><th>類型／容量級距</th><th>示例 kWp</th><th id="capTitle"></th><th>運維占比／年</th><th>躉購上限／度</th></tr></thead><tbody id="twCases"></tbody></table></div>
+<details><summary>如何反推？哪些成本容易漏算？</summary>
+<p>以 1 kWp 為單位，E 為每年可售電量按年衰減後折現加總，A 為每年 1 元折現加總，均以年末計算。設 C 為建置費、m 為年運維率、L 為境外每度成本換算為新台幣後的數值。</p>
+<p>試算 LCOE ＝ C × (1 + m × A) ÷ E。運維隨建置費等比例調整時，上限 ＝ L × E ÷ (1 + m × A)。固定年運維支出 F 時，上限 ＝ L × E − F × A。上限小於或等於零，代表運維已用盡預算。</p>
+<p>請將設計、設備、施工與併網等初期支出納入建置費，將租金、保險與維護等經常支出納入運維。未另計汰換、除役、殘值、稅費、補貼及儲能。年限預設採躉購期間，並非設備壽命。費率為售電價格上限，不能當成實際成本。</p>
+</details>
+<small>台灣參數採 115 年度審定會表 1，費率採表 3，不含額外加成。國外數字為 IRENA／OWID 大型光電基準，與小屋頂的規模和融資條件不同。依站內匯率直接換算，未將台灣 2026 年參數平減至境外資料基準年。結果只比較發電成本，不代表獲利。<a href="#reftw">台灣來源</a> · <a href="#refcost">國外來源</a> · <a href="#fx" onclick="document.getElementById('fx').open=true">修改匯率</a></small></section>
+<section id="cost"><aside>03　/　ECONOMICS</aside><h2>這片屋頂，裝了划算嗎？</h2><article><div>
+<p id="costs"></p><p>屋頂要另外估價。請填入新台幣報價與每度收益，美元金額會同步換算。自用電可填省下的電費，售電可填合約電價，混合使用時按電量加權。</p><p>試著先調低每度收益，再提高年發電量，看看能否在 20 年內回本。</p>
+<small>預設為新台幣假設情境，並非台灣實際報價。每 kWp 年淨現金流＝年發電量 × 每度收益 − 年維運費。簡單回收期＝建置費 ÷ 年淨現金流。假設每年相同，未計融資、折現、稅費、設備更換與衰減。</small></div>
+<div class="box"><label>套用城市年發電量　<select id="city"><option value="">自訂</option></select></label><div class="grid" id="inputs"></div><div class="dark" id="result" aria-live="polite"></div></div></article></section>
+<section id="factory"><aside>04　/　SUPPLY CHAIN</aside><h2>太陽能板從哪裡來？</h2>
+<p>依 <a href="https://iea-pvps.org/wp-content/uploads/2025/11/2025-11-11-Kaizuka.pdf#page=11">IEA PVPS 的 2024 年統計</a>，中國約占全球模組產量的 86%。其他主要產地包括印度、美國、越南、泰國與馬來西亞。</p>
+<div class="scroll"><table><thead><tr><th>模組產地</th><th>2024 產量約值</th><th>廠商規格範例</th><th>模組效率</th></tr></thead><tbody>
+<tr><td>中國</td><td>全球約 86%</td><td><a href="https://www.longi.com/en/news/longi-hpbc-2-new-product-hi-mo-x10-launch/">LONGi Hi-MO X10</a></td><td>最高 24.8%</td></tr>
+<tr><td>印度</td><td>24 GW</td><td><a href="https://waaree.com/wp-content/uploads/2024/03/ELITE-SERIES-BiN-16-570-600-WEL-EPD-570-600-144-BiN-HC-06-20.06.2024_33mm.pdf">Waaree BiN-08-580</a></td><td>22.45%</td></tr>
+<tr><td>美國</td><td>23 GW</td><td><a href="https://heliene.com/wp-content/uploads/Heliene-Info-Sheet-Brand-09.2025-1-1.pdf">Heliene 144 PERC</a></td><td>21.3%</td></tr>
+<tr><td>越南</td><td>20 GW</td><td><a href="https://www.vsun-solar.com/uploads/image/20240416/661e0f1ed4b0b.pdf">VSUN575N-144BMH-DG</a></td><td>22.26%</td></tr><tr><td>泰國</td><td>10 GW</td><td><a href="https://www.solartron.co.th/assets/investors/onereport/2023/56-1_OneReport_2023_TH.pdf#page=16">Solartron（2023 年報）</a></td><td>最高 20%</td></tr><tr><td>馬來西亞</td><td>7 GW</td><td><a href="https://www.raps.com.my/pfd/penasonic_VBHN245_240_235SJ25.pdf">Panasonic VBHN245SJ25（歷史型號）</a></td><td>19.4%</td></tr></tbody></table></div>
+<p>模組效率表示標準測試條件下有多少入射光功率轉成電功率。範例涵蓋不同年份與技術世代，不能用來排名產地。表中列出曾在當地生產的廠商產品，個別批次產地須查驗原產地證明。未取得各產地按出貨量加權的平均效率與出廠均價。</p>
+<h3>一片板的價格，和整套系統差多少？</h3><p id="prices"></p>
+<div class="scroll"><table><thead><tr><th>2025 銷售市場</th><th>模組單價</th><th>住宅屋頂統包價</th></tr></thead><tbody><tr><td><a href="https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13">中國</a></td><td><span id="quote0"></span></td><td><span id="quote1"></span></td></tr><tr><td><a href="https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-Italy-2025.pdf#page=14">義大利</a></td><td><span id="quote2"></span></td><td><span id="quote3"></span></td></tr></tbody></table></div><small>來源為 IEA PVPS 各國調查，可能包含進口模組。統包價另含支架、逆變器與安裝等費用。原報價以人民幣及歐元計價，依全站匯率換算。系統規模及調查方法不同。</small></section>
+<footer id="source"><h2>參考資料與計算方法</h2>
+<p>點選各項連結可核對原始資料。網頁年度為統計所屬年，研究版本另行標示。下載的 CSV 保留未經畫面四捨五入的比較數值。</p>
+<ol id="refs">
+<li id="refcap"><b>併網容量、發電量與人口</b><br><a href="https://ourworldindata.org/grapher/solar-pv-cumulative-capacity">IRENA 經 OWID 整理的光電併網容量</a> × 10⁹ ÷ 同年人口＝每人裝機瓦數。發電、占比與人口主要取自 <a href="https://github.com/owid/energy-data">OWID Energy</a>。人口缺值用 <a href="https://ourworldindata.org/grapher/population-with-un-projections">聯合國人口估計與推估（OWID）</a> 補足，近年人口含推估值。</li>
+<li id="refpv"><b>全球散布圖與台灣估算</b><br>World Bank／ESMAP／Solargis（2020），<a href="https://globalsolaratlas.info/global-pv-potential-study">Global Photovoltaic Power Potential by Country</a>。由 <a href="https://datacatalogfiles.worldbank.org/ddh-published/0038379/1/DR0046831/solargis_pvpotential_countryranking_2020_data.xlsx">比較表 Monthly data 工作表 Yearly 欄</a> 的每日 PVOUT Level 1 乘 365 換算年值。採最佳固定傾角的大型光電情境，排除部分有物理障礙的土地。潛力是固定的長期平均，與各年實際發電量不同。<br>
+台灣由本站使用同研究的 PVOUT_level1.tif 與 Natural Earth 台灣邊界，對 16,042 個有效格點按緯度餘弦做面積加權，年化約 1,331 kWh/kWp。這是潛力估計，與台南單點模擬數值接近是巧合。用相同方法複算德國、比利時、丹麥、荷蘭與日本，與公布值相差均低於 0.7%，此檢查不代表台灣的估算誤差上限。 <a href="https://energydata.info/dataset/global-photovoltaic-power-potential-by-country">原始網格與資料集</a> · <a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/">Natural Earth 1:10m 邊界</a> · <a href="https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes">洲別對照</a>（中美洲及加勒比海歸北美洲）。原始研究資料採 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，本站轉換單位並合併年度數列。</li>
+<li id="refcity"><b>五城模擬與日照地圖</b><br><a href="https://re.jrc.ec.europa.eu/pvg_tools/en/">European Commission JRC · PVGIS 5.3</a>，ERA5 2005–2023。<a href="#sim">五城表格</a>中城市名連至個別 API 輸出。固定 25° 的城市模擬與散布圖的全國平均採不同模型，請分開解讀。<a href="#atlas">世界銀行 Global Solar Atlas 2.2 圖源與授權</a>。</li>
+<li id="reftw"><b>台灣光電成本與容量</b><br><a href="https://www.moeaea.gov.tw/ecw/main/content/wHandMenuFile.ashx?file_id=16977#page=6">能源署 115 年度第 3 次審定會紀錄，表 1 與表 3</a> · <a href="https://www.moeaea.gov.tw/ECW/populace/content/wHandMenuFile.ashx?file_id=16991#page=91">能源署資源手冊，住宅屋頂所需面積</a> · <a href="https://service.taipower.com.tw/tpcjournal/TPMM/2023/723/files/basic-html/page44.html">台電月刊，台南鹽田案場</a>。國際資料表中的台灣 LCOE 缺值未以模型結果填補。</li>
+<li id="refcost"><b>成本與匯率</b><br><a href="https://ourworldindata.org/grapher/levelized-cost-of-energy">IRENA／OWID 光電均化成本</a> · <a href="https://ourworldindata.org/grapher/solar-pv-prices">OWID 模組價格</a> · <a href="https://www.irena.org/-/media/Files/IRENA/Agency/Presentations/Technology/2026/Oct/IRENAInsights_RPGC2025.pdf#page=9">IRENA 2025 全球建置成本，第 9 頁</a> · <a href="https://www.federalreserve.gov/releases/g5a/20260105/default.htm">美國聯準會 G.5A 2025 年平均匯率</a>。回收期輸入為示例，可自行更改。</li>
+<li id="refmodule"><b>製造、產品與市場價格</b><br><a href="https://iea-pvps.org/wp-content/uploads/2025/11/2025-11-11-Kaizuka.pdf#page=11">IEA PVPS 2024 產量，第 11 頁</a> · <a href="https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-China-2025.pdf#page=13">中國 2025 國別報告，表 7–8</a> · <a href="https://iea-pvps.org/wp-content/uploads/2026/11/IEA-PVPS-NSR-Italy-2025.pdf#page=14">義大利 2025 國別報告，表 8–9</a>。<a href="#factory">產品表</a>逐列附廠商規格與報告。</li>
+</ol><h3>資料更新與限制</h3><p>每週檢查容量、發電量、人口、均化成本及模組價格等年度數列，資料發布後才會出現新年份。比較圖採六地與全球都有容量、人口、發電量和占比的最近共同年度。圖資、製造、產品與統包價依標示版本人工更新。</p>
+<p>各地採用的交流或直流容量口徑、統計涵蓋範圍可能不同。比較能呈現部署程度，無法單獨判定政策優劣、民意或個別案場獲利。評估台灣的具體地點，還要考慮耐風設計、土地用途、併網條件與社區影響。</p></footer></main>
+<script>
+const {potential,cities,data,year,base,prices,iso}=__DATA__;
+const $=id=>document.getElementById(id),names=new Intl.DisplayNames(['zh-TW'],{type:'region'}),area={TWN:'台灣',OWID_WRL:'全球',OWID_ASI:'亞洲',OWID_EUR:'歐洲',OWID_AFR:'非洲',OWID_NAM:'北美洲',OWID_SAM:'南美洲',OWID_OCE:'大洋洲'};
+const nameOf=c=>area[c]||(iso[c]?names.of(iso[c]):c),fmt=(x,n=2)=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:n});
+const focus=['TWN','DEU','DNK','NLD','GBR','JPN'],labels=['每人裝機','併網容量','容量淨增','年發電量','發電占比','光電 LCOE'],units=['W/人','GW','GW','TWh','%',base+' NT$ / US$ 每度'],prec=[0,3,3,3,2,4];
+function metrics(c,y){
+ const [g,p,e,s,l]=data[c][y]||[],prev=data[c][y-1]?.[0];
+ return [p&&g!=null?g*1e9/p:null,g,g!=null&&prev!=null?+(g-prev).toFixed(6):null,e,s,l]
+}
+const val=(x,i)=>x!=null&&x!==0&&Math.abs(x)<10**(-prec[i])?Number(x.toPrecision(2)).toString():fmt(x,prec[i]);
+let k=0,table=[];
+for(let y=year;y>=2011;y--)$('year').add(new Option(y,y));
+labels.forEach((t,i)=>{ $('sort').add(new Option('依'+t+'排序',i));if(i===2||i===5)return;let b=document.createElement('button');b.textContent=t;b.onclick=()=>{k=i;$('sort').value=i;draw()};b.dataset.i=i;$('tabs').append(b)});
+$('intro').innerHTML=year+' 年，德國每人裝了 <strong>'+fmt(metrics('DEU',year)[0],0)+' W</strong> 光電，台灣是 <strong>'+fmt(metrics('TWN',year)[0],0)+' W</strong>。把英國也放進來看看，緯度能解釋多少差異？';
+function draw(){
+ scatter();
+ const y=+$('year').value;
+ for(let b of $('tabs').children){b.className=+b.dataset.i===k?'on':'';b.setAttribute('aria-pressed',+b.dataset.i===k)}
+ const list=focus.map(c=>[c,metrics(c,y)[k]]).sort((a,b)=>(b[1]??-1)-(a[1]??-1)),max=Math.max(...list.map(x=>x[1]||0),.0001);
+ $('chart').innerHTML='<small>'+y+' 年　'+labels[k]+'（'+units[k]+'）</small>'+list.map(([c,v])=>'<div class="row '+(c==='TWN'?'tw':'')+'"><span>'+nameOf(c)+'</span><div><i style="width:'+100*(v||0)/max+'%"></i></div><b>'+val(v,k)+'</b></div>').join('');
+ const t=metrics('TWN',y)[k],higher=list.filter(([c,v])=>v!=null&&v>t).map(x=>nameOf(x[0]));
+ $('answer').textContent=t==null?'這一年缺少台灣資料。':y+' 年，台灣的'+labels[k]+'為 '+val(t,k)+' '+units[k]+'。'+(higher.length?'這組比較中，'+higher.join('、')+'高於台灣。':'這組有資料的國家中，台灣居首。');
+ $('explain').textContent=['併網光電容量除以當年人口，方便比較人口規模不同的國家。這個數字無法反映每戶實際安裝情形。','併網容量反映全國設備規模。人口與可用土地面積會影響總量。','','全年太陽能發電量同時受到裝機規模、日照與設備運轉狀況影響。','太陽能發電占國內總發電量的比例。即使發出相同度數，總發電量較大的國家占比也會較低。'][k];
+ render()
+}
+function render(){
+ const y=+$('year').value,s=+$('sort').value,q=$('query').value.trim().toUpperCase().replaceAll('臺','台');
+ table=Object.keys(data).filter(c=>(nameOf(c)+c).toUpperCase().includes(q)&&data[c][y]?.some((v,i)=>i!==1&&v!=null)).map(c=>[nameOf(c),c,...metrics(c,y)]).sort((a,b)=>(b[s+2]??-Infinity)-(a[s+2]??-Infinity));
+ $('head').innerHTML='<tr><th>'+y+' 年</th>'+labels.map((t,i)=>'<th>'+t+'<br>'+units[i]+'</th>').join('')+'</tr>';
+ $('rows').innerHTML=table.map(([n,c,...r])=>'<tr class="'+(c==='TWN'?'tw':'')+'"><td>'+n+' <small>'+c.replace('OWID_','')+'</small></td>'+r.map((v,i)=>'<td>'+(i===5&&v!=null?dual(v,4):val(v,i))+'</td>').join('')+'</tr>').join('');
+ $('count').textContent=y+' 年共顯示 '+table.length+' 筆。全球與洲別統計和各國重疊，請勿相加。下載會保留搜尋條件。';
+}
+$('year').onchange=draw;$('sort').onchange=$('query').oninput=render;
+$('save').onclick=()=>{let csv=[['地區','代碼',...labels.slice(0,5).map((l,i)=>l+' ('+units[i]+')'),'LCOE '+base+' TWD/kWh','LCOE '+base+' USD/kWh','TWD/USD'],...table.map(r=>[...r.slice(0,-1),r[7]==null?'':+(r[7]*fx.twd).toFixed(7),r[7],fx.twd])].map(r=>r.map(v=>'"'+(v??'')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='solar-'+$('year').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('zoom').href=$('map').src;
+const py=Math.max(...Object.keys(prices)),cy=Math.max(...Object.keys(data.OWID_WRL).filter(y=>data.OWID_WRL[y][4]!=null));
+const defaults={twd:31.1663,cny:7.1875,eur:1.1306};
+let fx={...defaults};
+function dual(u,n=2){return 'NT$'+fmt(u*fx.twd,n)+' / US$'+fmt(u,n)}
+function nt(t,n=2){return dual(t/fx.twd,n)}
+function pricesUI(){
+ bench();
+ $('rateTitle').textContent='全站估算匯率　US$1 ≈ NT$'+fx.twd+'　｜　調整匯率';
+ $('prices').textContent=py+' 年全球模組價格指標為每瓦 '+dual(prices[py],4)+'（按 '+base+' 年幣值）。';
+ $('costs').textContent='IRENA 統計，2025 年全球新建大型光電的加權平均建置成本為每 kW '+dual(667)+'。'+cy+' 年全球光電均化發電成本約為每度 '+dual(data.OWID_WRL[cy][4],4)+'（按 '+base+' 年幣值）。';
+ const range=(a,b)=>'NT$'+fmt(a*fx.twd)+'–'+fmt(b*fx.twd)+' / US$'+fmt(a,3)+'–'+fmt(b,3);
+ ['典型 '+dual(.69/fx.cny,4),'5–10 kW　'+range(3.5/fx.cny,4.5/fx.cny),'平均 '+dual(.23*fx.eur,4),'小於 10 kW　'+range(1.11*fx.eur,1.64*fx.eur)].forEach((v,i)=>$('quote'+i).textContent=v+' 每瓦');
+ render();calc()
+}
+function refreshFX(){
+ let x={};for(let id in defaults){x[id]=$(id).valueAsNumber;if(!Number.isFinite(x[id])||x[id]<.0001||x[id]>10000){$('fxnote').textContent='請輸入 0.0001 至 10,000 的匯率。目前保留上次有效值。';return}}
+ fx=x;$('fxnote').textContent='已套用至全站及 CSV。重新開啟網頁將恢復預設值。';pricesUI()
+}
+for(let id in defaults)$(id).oninput=refreshFX;
+$('restore').onclick=()=>{for(let id in defaults)$(id).value=defaults[id];refreshFX()};
+for(let i=1;i<=12;i++)$('month').add(new Option(i+' 月',i));
+cities.forEach((c,i)=>$('city').add(new Option(c.name,i)));
+$('inputs').innerHTML=['建置費（NT$/kWp）','年發電量（度/kWp）','每度收益（NT$）','年維運費（NT$/kWp）'].map((t,i)=>'<label>'+t+'<input type="number" min="0" step="any" value="'+[50000,1331.102,4,750][i]+'"><small id="hint'+i+'"></small></label>').join('');
+const fields=[...$('inputs').querySelectorAll('input')];
+$('city').value='0';
+$('city').onchange=()=>{if($('city').value!=='')fields[1].value=(cities[+$('city').value].e[0]/10).toFixed(3);calc()};
+function pay(cap,n){return n<=0?'無法回本':cap/n<.05?'低於 0.1 年':fmt(cap/n,1)+' 年'}
+function calc(){
+ const a=fields.map(e=>e.valueAsNumber),[cap,p,v,o]=a,n=p*v-o;
+ const ok=[cap,v,o].every(x=>Number.isFinite(x)&&x>=0)&&cap>0;
+ for(let i of [0,2,3])$('hint'+i).textContent=Number.isFinite(a[i])&&a[i]>=0?'≈ US$'+fmt(a[i]/fx.twd,i===2?4:2):'—';
+ $('result').innerHTML=!ok||!(p>0)?'請填入非負數，建置費與發電量須大於零。':'每 kWp 年淨現金流<b>'+nt(n)+'</b>簡單回收期<b>'+pay(cap,n)+'</b>20 年損益兩平電價<br>'+nt((cap/20+o)/p,4)+' 每度';
+ const size=$('size').valueAsNumber,m=+$('month').value,period=m?m+' 月':'全年';
+ if(!(size>=.1&&size<=100000)){
+ $('profile').textContent='請輸入 0.1 至 100,000 kWp。';$('estimates').innerHTML=$('scenario').textContent=$('insight').textContent='';return}
+ const ranked=cities.map(c=>({...c,q:c.e[m]*size/10})).sort((a,b)=>b.q-a.q);
+ $('profile').innerHTML=ranked.map(c=>'<div class="row '+(c.lon>100?'tw':'')+'"><span>'+c.name+'</span><div><i style="width:'+100*c.q/ranked[0].q+'%"></i></div><b>'+fmt(c.q,size<1?2:0)+' 度</b></div>').join('');
+ const ratio=cities[0].e[m]/cities[4].e[m]-1;
+ $('insight').innerHTML='<b>'+period+'，台南比柏林'+(ratio>0?'多':'少')+'發 '+fmt(Math.abs(ratio)*100,1)+'%</b>相同的 '+fmt(size,3)+' kWp 設備，兩地'+period+'平均相差約 '+fmt(Math.abs(cities[0].e[m]-cities[4].e[m])*size/10,size<1?2:0)+' 度電。';
+ $('scenario').textContent=ok?'以 '+fmt(size,3)+' kWp 計，總建置費 '+nt(cap*size)+'，每度收益 '+nt(v,4)+'，每年維運費 '+nt(o*size)+'。':'請檢查下方試算欄位。';
+ $('estimates').innerHTML=cities.map(c=>{
+ const e=c.e[0]*size/10,cash=e*v-o*size;
+ const url='https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat='+c.lat+'&lon='+c.lon+'&peakpower=10&loss=14&angle=25&aspect=0&outputformat=json&raddatabase=PVGIS-ERA5';
+ return '<tr><td><a href="'+url+'" target="_blank" rel="noopener">'+c.name+'</a></td>'+[fmt(e,1),fmt(c.e[0]/10,1),fmt(c.e[0]/876,2)+'%',fmt(c.sd*size/10,1),ok?nt(cash):'—',ok?pay(cap*size,cash):'—'].map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+ }).join('');
+}
+$('inputs').oninput=e=>{if(e.target===fields[1])$('city').value='';calc()};
+$('size').oninput=$('month').onchange=calc;
+$('resetSim').onclick=()=>{$('size').value=10;$('month').value=0;calc()};
+const regions={'Asia':['亞洲','#ad5627'],'Europe':['歐洲','#137b76'],'Africa':['非洲','#78539b'],'North America':['北美洲','#4664b1'],'South America':['南美洲','#b33e68'],'Oceania':['大洋洲','#68842f']};
+let areaFilter='',chosen='TWN',visible=[],points=[];
+$('sy').innerHTML=$('year').innerHTML;
+$('sy').onchange=()=>{$('year').value=$('sy').value;draw()};
+$('pick').onchange=()=>{chosen=$('pick').value;scatter()};
+$('backtw').onclick=()=>{areaFilter='';chosen='TWN';scatter()};
+function scatter(){
+ const y=+$('year').value;$('sy').value=y;
+ const all=Object.keys(potential).filter(c=>data[c]&&metrics(c,y)[0]!=null).map(c=>({c,x:potential[c][0],y:metrics(c,y)[0],g:metrics(c,y)[1],r:potential[c][1]})).sort((a,b)=>b.g-a.g);
+ const tw=all.find(d=>d.c==='TWN');
+ visible=all.filter(d=>!areaFilter||areaFilter===d.r||d.c==='TWN');
+ if(!visible.some(d=>d.c===chosen))chosen='TWN';
+ $('legend').replaceChildren();
+ for(const r of ['',...Object.keys(regions)]){
+ const btn=document.createElement('button');btn.innerHTML=r?'<i style="background:'+regions[r][1]+'"></i>'+regions[r][0]:'全部';
+ btn.className=r===areaFilter?'on':'';btn.onclick=()=>{areaFilter=r;scatter()};$('legend').append(btn)}
+ $('pick').replaceChildren();
+ for(const d of [...visible].sort((a,b)=>nameOf(a.c).localeCompare(nameOf(b.c),'zh-TW')))$('pick').add(new Option(nameOf(d.c)+' '+d.c,d.c));
+ $('pick').value=chosen;
+ const w=Math.floor($('plot').clientWidth),h=w<500?355:435,L=46,R=w-17,T=30,B=h-55;
+ const lower=Math.floor(Math.min(...all.map(d=>d.x))/200)*200,upper=Math.ceil(Math.max(...all.map(d=>d.x))/200)*200;
+ const ymax=Math.ceil(Math.max(...all.map(d=>d.y))*1.1/400)*400||400;
+ const X=x=>L+(R-L)*(x-lower)/(upper-lower),Y=v=>B-(B-T)*v/ymax;
+ const line=(x,y,a,b,col='#dce6df')=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" '+(col==='#b67700'?'stroke-dasharray="5 4"':'')+'/>';
+ const label=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
+ let html=label(0,15,'每人併網裝機（W/人）','start')+label(w/2,h-4,'年發電潛力（kWh/kWp/年）');
+ for(let x=lower;x<=upper;x+=w<520?400:200)html+=line(X(x),T,X(x),B)+label(X(x),B+19,x);
+ for(let i=0;i<=5;i++){const v=ymax*i/5;html+=line(L,Y(v),R,Y(v))+label(L-6,Y(v)+4,fmt(v,0),'end')}
+ if(tw)html+=line(L,Y(tw.y),R,Y(tw.y),'#b67700')+line(X(tw.x),T,X(tw.x),B,'#b67700');
+ points=visible.map(d=>({...d,px:X(d.x),py:Y(d.y)}));
+ const selected=points.find(d=>d.c===chosen)||points[0];
+ for(const d of [...points].sort((a,b)=>(a.c==='TWN')-(b.c==='TWN'))){
+ const isTw=d.c==='TWN',radius=Math.max(3,Math.sqrt(d.g)*(w<500?.5:.86));
+ html+='<circle data-key="'+d.c+'" cx="'+d.px+'" cy="'+d.py+'" r="'+radius+'" fill="'+(isTw?'#ffbb18':regions[d.r][1])+'" fill-opacity="'+(isTw?1:.72)+'" stroke="'+(isTw?'#a35900':'white')+'" stroke-width=".7"><title>'+nameOf(d.c)+' · '+fmt(d.x,0)+' kWh/kWp · '+fmt(d.y,0)+' W/人</title></circle>';
+ }
+ if(tw)html+=label(X(tw.x)-10,Y(tw.y)-10,'台灣＊','end');
+ if(selected){
+ html+='<circle cx="'+selected.px+'" cy="'+selected.py+'" fill="none" pointer-events="none" r="'+Math.max(8,Math.sqrt(selected.g)*(w<500?.5:.86)+3)+'" stroke="#103f3b" stroke-width="2"/>';
+ $('detail').innerHTML='<b>'+nameOf(selected.c)+(selected.c==='TWN'?'＊（網格估算）':'')+'</b>　每 kWp 每年約 '+fmt(selected.x,0)+' 度　｜　每人 '+fmt(selected.y,1)+' W　｜　併網 '+fmt(selected.g,3)+' GW';
+ }
+ $('plot').innerHTML='<svg viewBox="0 0 '+w+' '+h+'" fill="#164841" font-size="12" role="img" aria-label="各地年發電潛力與人均併網容量散布圖">'+html+'</svg>';
+ $('coverage').textContent=y+' 年有 '+all.length+' 個國家與地區具備三項資料，目前顯示 '+visible.length+' 個（含台灣）。';
+ const higher=tw?visible.filter(d=>d.x<tw.x&&d.y>tw.y).sort((a,b)=>b.y-a.y):[];
+ $('keypoint').textContent=y+' 年，'+(areaFilter?regions[areaFilter][0]:'全球樣本中')+'有 '+higher.length+' 個地區潛力低於台灣，人均裝機卻更高';
+ $('examples').textContent=(higher.length?'例如'+higher.slice(0,4).map(d=>nameOf(d.c)+'（'+fmt(d.y,0)+' W/人）').join('、')+'。':'')+'＊世界銀行比較表未單列台灣，本站用同研究的 Level 1 網格估算。接近台灣的地區可能因邊界或估算方式改變相對位置。';
+}
+$('plot').onclick=e=>{let c=e.target.dataset.key;if(!c){let r=$('plot').firstChild.getBoundingClientRect(),dist=d=>Math.hypot(e.clientX-r.left-d.px,e.clientY-r.top-d.py),d=points.slice().sort((a,b)=>dist(a)-dist(b))[0];if(!d||dist(d)>14)return;c=d.c}chosen=c;scatter()};
+window.addEventListener('resize',scatter);
+$('exportPV').onclick=()=>{const a=document.createElement('a');a.download='PVOUT-'+$('year').value+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff地區,代碼,洲別,年PVOUT(kWh/kWp),每人裝機(W),容量(GW),裝機年份,PVOUT來源\r\n'+visible.map(d=>[nameOf(d.c),d.c,regions[d.r][0],d.x,d.y,d.g,$('year').value,d.c==='TWN'?'本站估算 World Bank Level 1':'World Bank 2020 Level 1'].join(',')).join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+
+const casesTW=[
+ ['屋頂 1 至未滿 10',5,51700,4.75,50900,4.82,5.6279],
+ ['屋頂 10 至未滿 20',10,48500,5.06,47700,5.14,5.3819],
+ ['屋頂 20 至未滿 50',30,43500,3.92,42800,3.99,4.2505],
+ ['屋頂 50 至未滿 100',75,40300,4.24,39600,4.31,4.0459],
+ ['屋頂 100 至未滿 500',200,38000,3.96,37400,4.02,3.7152],
+ ['屋頂 500 以上',500,36400,4.13,35800,4.20,3.6236],
+ ['地面 1 以上',1000,38100,3.23,37400,3.29,3.5037],
+ ['浮力水面 1 以上',1000,44100,2.79,43400,2.84,3.8948]
+];
+casesTW.forEach((r,i)=>$('kind').add(new Option(r[0]+' kWp',i)));
+for(let y=cy;y>=2010;y--)if(data.OWID_WRL[y]?.[4])$('benchYear').add(new Option(y,y));
+function setCountries(){
+ const prev=$('target').value||'DEU';$('target').replaceChildren();
+ for(let c of Object.keys(data).filter(c=>c!=='TWN'&&(c.length===3||c==='OWID_WRL')&&data[c][$('benchYear').value]?.[4]>0))
+ $('target').add(new Option(nameOf(c),c));
+ $('target').value=[...$('target').options].some(o=>o.value===prev)?prev:'OWID_WRL';
+}
+function preset(){
+ const r=casesTW[+$('kind').value],i=2+2*+$('half').value;
+ $('kw').value=r[1];$('capex').value=r[i];$('omrate').value=r[i+1];bench();
+}
+function resetBench(){
+ $('kind').value=6;$('half').value=1;$('yield1').value=1250;$('discount').value=5.25;$('life').value=20;$('degrade').value=0;$('omMode').value='ratio';$('benchYear').value=cy;setCountries();$('target').value='DEU';if(!$('target').value)$('target').value='OWID_WRL';preset()
+}
+function bench(){
+ const i=2+2*+$('half').value;
+ $('capTitle').textContent='2026 第'+(i===2?'一':'二')+'期建置費／kWp';
+ $('twCases').innerHTML=casesTW.map(r=>'<tr><td>'+r[0]+' kWp</td><td>'+r[1]+'</td><td>'+nt(r[i])+'</td><td>'+r[i+1]+'%</td><td>'+nt(r[6],4)+'</td></tr>').join('');
+ const ids=['kw','capex','yield1','omrate','discount','life','degrade'];
+ $('compareCosts').innerHTML=$('benchInfo').textContent=$('usdCap').textContent='';
+ if(ids.some(id=>!$(id).value||!$(id).validity.valid)){$('bound').textContent='請檢查輸入值。年限請填 1 至 100 的整數，費用及電量須為正值。';return}
+ const [size,C,Y,om,r,n,d]=ids.map(id=>$(id).valueAsNumber),m=om/100,ratio=$('omMode').value==='ratio',yearB=$('benchYear').value;
+ let E=0,A=0;
+ for(let t=1;t<=n;t++){let f=(1+r/100)**(-t);A+=f;E+=Y*(1-d/100)**(t-1)*f}
+ const local=C*(1+m*A)/E;
+ $('usdCap').textContent='約 US$'+fmt(C/fx.twd);
+ $('compareCosts').innerHTML=[...$('target').options].map(opt=>{
+ const L=data[opt.value][yearB][4]*fx.twd,b=ratio?L*E/(1+m*A):L*E-C*m*A;
+ const sel=opt.selected,cut=b<=0?'無可行值':b>C?'已低於':b===C?'持平':'超過 '+fmt((1-b/C)*100,2)+'%';
+ if(sel){
+ $('bound').innerHTML='台灣試算 '+nt(local,4)+'／度<br>'+yearB+' 年'+opt.text+'基準 '+nt(L,4)+'／度（'+base+' 年美元）<b>'+(b>0?'每 kWp 須低於 '+nt(b):'目前運維費已達或超過成本上限')+'</b>'+(b>0?'全案建置費須低於 '+nt(b*size):'');
+ const j=+$('kind').value,lo=[1,10,20,50,100,500,1,1];
+ $('benchInfo').textContent=(j<6&&(size<lo[j]||(j<5&&size>=lo[j+1]))?'容量已超出選定級距，請確認單價。':'')+'目前全案建置費 '+nt(C*size)+'，年運維費 '+nt(C*m*size)+'。金額經四捨五入。';
+ }
+ return '<tr class="'+(sel?'tw':'')+'"><td>'+opt.text+'</td><td>'+nt(L,4)+'</td><td>'+(b>0?nt(b):'—')+'</td><td>'+cut+'</td></tr>'
+ }).join('')
+}
+$('kind').onchange=$('half').onchange=preset;
+$('benchYear').onchange=()=>{setCountries();bench()};
+$('target').onchange=$('omMode').onchange=bench;
+document.querySelectorAll('#threshold input').forEach(x=>x.oninput=bench);
+$('resetBench').onclick=resetBench;
+$('useSouth').onclick=()=>{$('yield1').value=1331.102;bench()};
+$('useNorth').onclick=()=>{$('yield1').value=1108.299;bench()};
+resetBench();
+
+$('restore').click();draw();
+</script></html>
